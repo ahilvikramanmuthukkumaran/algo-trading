@@ -1,0 +1,84 @@
+{
+  "folders": [
+    { "name": "Backend (FastAPI)", "path": "backend" },
+    { "name": "Frontend (React)", "path": "frontend" },
+    { "name": "Notebooks", "path": "notebooks" }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "${workspaceFolder:Backend (FastAPI)}/venv/bin/python",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "[python]": { "editor.tabSize": 4 },
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/.pytest_cache": true,
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/.venv": true,
+      "**/venv": true,
+      "**/*.pyc": true
+    },
+    "python.analysis.typeCheckingMode": "basic",
+    "typescript.preferences.importModuleSpecifier": "relative",
+    "[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+    "[typescriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" }
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.pylance",
+      "dbaeumer.vscode-eslint",
+      "esbenp.prettier-vscode",
+      "bradlc.vscode-tailwindcss",
+      "ms-azuretools.vscode-docker",
+      "ms-toolsai.jupyter",
+      "christian-kohler.path-intellisense"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "FastAPI Backend",
+        "type": "python",
+        "request": "launch",
+        "module": "uvicorn",
+        "args": ["app.main:app", "--reload", "--port", "8000"],
+        "cwd": "${workspaceFolder:Backend (FastAPI)}",
+        "env": { "PYTHONPATH": "${workspaceFolder:Backend (FastAPI)}" },
+        "jinja": true
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Start Backend",
+        "type": "shell",
+        "command": "cd backend && source venv/bin/activate && uvicorn app.main:app --reload --port 8000",
+        "group": "build",
+        "presentation": { "panel": "new", "reveal": "always" }
+      },
+      {
+        "label": "Start Frontend",
+        "type": "shell",
+        "command": "cd frontend && npm run dev",
+        "group": "build",
+        "presentation": { "panel": "new", "reveal": "always" }
+      },
+      {
+        "label": "Install Backend Deps",
+        "type": "shell",
+        "command": "cd backend && python -m venv venv && source venv/bin/activate && pip install -r requirements.txt",
+        "group": "build"
+      },
+      {
+        "label": "Install Frontend Deps",
+        "type": "shell",
+        "command": "cd frontend && npm install",
+        "group": "build"
+      }
+    ]
+  }
+}
